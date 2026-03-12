@@ -1,0 +1,267 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #272782;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 1200px;
+    max-height: 800px;
+    background: #000;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    border: 1px solid #113;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* HUD styles */
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.score-container {
+    font-size: 24px;
+    font-weight: 700;
+    text-shadow: 0 0 10px #0ff;
+    color: #0ff;
+}
+
+.energy-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    color: #f0f;
+    text-shadow: 0 0 5px #f0f;
+}
+
+#energyBar {
+    width: 150px;
+    height: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #f0f;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#energyFill {
+    width: 100%;
+    height: 100%;
+    background: #f0f;
+    box-shadow: 0 0 10px #f0f;
+    transition: width 0.2s;
+}
+
+/* Overlays */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 5, 20, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    backdrop-filter: blur(5px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Typography & Colors */
+.neon-text {
+    font-size: 64px;
+    color: #fff;
+    text-align: center;
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #fff,
+        0 0 40px #0ff,
+        0 0 80px #0ff;
+    margin-bottom: 20px;
+}
+
+.neon-text-blue {
+    color: #0ff;
+}
+
+.neon-text-red {
+    font-size: 64px;
+    color: #fff;
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #f00,
+        0 0 40px #f00,
+        0 0 80px #f00;
+    margin-bottom: 20px;
+}
+
+.text-pink {
+    color: #f0f;
+    text-shadow: 0 0 5px #f0f;
+}
+
+.text-cyan {
+    color: #0ff;
+    text-shadow: 0 0 5px #0ff;
+}
+
+.instructions {
+    font-size: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.final-score-text {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff;
+}
+
+/* Buttons */
+.neon-button {
+    background: transparent;
+    color: #0ff;
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 15px 40px;
+    border: 2px solid #0ff;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px #0ff;
+    box-shadow: 0 0 5px #0ff, inset 0 0 5px #0ff;
+}
+
+.neon-button:hover {
+    background: #0ff;
+    color: #000;
+    box-shadow: 0 0 20px #0ff, inset 0 0 10px #0ff;
+}
+
+.neon-button.small {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin-top: 0;
+}
+
+.neon-button.ghost {
+    border-color: #555;
+    color: #aaa;
+    text-shadow: none;
+    box-shadow: none;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+.neon-button.ghost:hover {
+    border-color: #fff;
+    color: #fff;
+    box-shadow: 0 0 10px #fff;
+}
+
+/* Score Entry */
+.score-entry {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    background: rgba(0, 255, 255, 0.1);
+    border: 2px solid #0ff;
+    color: #fff;
+    font-family: inherit;
+    font-size: 20px;
+    padding: 10px;
+    text-align: center;
+    text-transform: uppercase;
+    width: 150px;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+/* Leaderboard */
+.leaderboard-container {
+    width: 80%;
+    max-width: 500px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid #0ff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+th {
+    color: #f0f;
+    text-shadow: 0 0 5px #f0f;
+    font-weight: 700;
+}
+
+tr:nth-child(1) td {
+    color: #ffd700;
+    text-shadow: 0 0 10px #ffd700;
+    font-weight: bold;
+}
+
+tr:nth-child(2) td {
+    color: #c0c0c0;
+    text-shadow: 0 0 10px #c0c0c0;
+    font-weight: bold;
+}
+
+tr:nth-child(3) td {
+    color: #cd7f32;
+    text-shadow: 0 0 10px #cd7f32;
+    font-weight: bold;
+}

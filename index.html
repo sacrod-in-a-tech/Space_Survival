@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Survival</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- Main Game Canvas -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- HUD (Heads Up Display) -->
+        <div id="hud" class="hidden">
+            <div class="score-container">
+                Score: <span id="scoreDisplay">0</span>
+            </div>
+            <div class="energy-container">
+                Energy: <div id="energyBar">
+                    <div id="energyFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Menu Overlay -->
+        <div id="startMenu" class="overlay">
+            <h1 class="neon-text title">SPACE<br><span class="neon-text-blue">SURVIVAL</span></h1>
+            <p class="instructions">Use <strong>WASD</strong> or <strong>Arrow Keys</strong> to move.</p>
+            <p class="instructions">Avoid <span class="text-pink">Asteroids</span>. Collect <span
+                    class="text-cyan">Energy Orbs</span>.</p>
+            <button id="startBtn" class="neon-button">INITIATE LAUNCH</button>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="gameOverMenu" class="overlay hidden">
+            <h2 class="neon-text-red title">GAME OVER</h2>
+            <p class="final-score-text">Final Score: <span id="finalScoreDisplay">0</span></p>
+            <div class="score-entry">
+                <input type="text" id="playerNameInput" placeholder="ENTER INITIALS" maxlength="3">
+                <button id="saveScoreBtn" class="neon-button small">SAVE</button>
+            </div>
+            <button id="restartBtn" class="neon-button">PLAY AGAIN</button>
+            <button id="showLeaderboardBtn" class="neon-button ghost">LEADERBOARD</button>
+        </div>
+
+        <!-- Leaderboard Overlay -->
+        <div id="leaderboardMenu" class="overlay hidden">
+            <h2 class="neon-text-blue title">TOP PILOTS</h2>
+            <div class="leaderboard-container">
+                <table id="leaderboardTable">
+                    <thead>
+                        <tr>
+                            <th>RANK</th>
+                            <th>PILOT</th>
+                            <th>SCORE</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody">
+                        <!-- Rows injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+            <button id="backToMenuBtn" class="neon-button">BACK TO MENU</button>
+        </div>
+    </div>
+
+    <!-- Hidden Images for Canvas Drawing -->
+    <div style="display: none;">
+        <img id="img-spaceship" src="assets/spaceship.png">
+        <img id="img-asteroid" src="assets/asteroid.png">
+        <img id="img-orb" src="assets/orb.png">
+        <img id="img-explosion" src="assets/explosion.png">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
